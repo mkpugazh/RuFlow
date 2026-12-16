@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+@keyframes ruflowFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ruflowBarFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ruflowPulseSoft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-ruflow-enter {
+  animation: ruflowFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ruflow-bar {
+  transform-origin: left center;
+  animation: ruflowBarFill 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ruflow-pulse {
+  animation: ruflowPulseSoft 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ruflow-enter,
+  .animate-ruflow-bar,
+  .animate-ruflow-pulse {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
