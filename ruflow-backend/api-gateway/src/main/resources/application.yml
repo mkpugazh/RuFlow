@@ -1,5 +1,8 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
+
+cors:
+  allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:5173,http://127.0.0.1:5173,https://*.vercel.app}
 
 spring:
   application:
@@ -10,14 +13,14 @@ spring:
         webmvc:
           routes:
             - id: account-service
-              uri: http://localhost:8081
+              uri: ${ACCOUNT_SERVICE_URL:http://localhost:8081}
               predicates:
-                - Path=/api/v1/accounts/**,/api/v1/ledger/**
+                - Path=/api/v1/accounts/**,/api/v1/ledger/**,/api/v1/audit/**
             - id: transfer-service
-              uri: http://localhost:8082
+              uri: ${TRANSFER_SERVICE_URL:http://localhost:8082}
               predicates:
                 - Path=/api/v1/transfers/**
             - id: card-service
-              uri: http://localhost:8083
+              uri: ${CARD_SERVICE_URL:http://localhost:8083}
               predicates:
                 - Path=/api/v1/cards/**

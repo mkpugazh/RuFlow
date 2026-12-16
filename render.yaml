@@ -1,0 +1,66 @@
+services:
+  - type: web
+    name: ruflow-account-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./ruflow-backend/account-service/Dockerfile
+    dockerContext: ./ruflow-backend/account-service
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+
+  - type: web
+    name: ruflow-transfer-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./ruflow-backend/transfer-service/Dockerfile
+    dockerContext: ./ruflow-backend/transfer-service
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ACCOUNT_SERVICE_URL
+        sync: false
+
+  - type: web
+    name: ruflow-card-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./ruflow-backend/card-service/Dockerfile
+    dockerContext: ./ruflow-backend/card-service
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ACCOUNT_SERVICE_URL
+        sync: false
+
+  - type: web
+    name: ruflow-api-gateway
+    runtime: docker
+    plan: free
+    dockerfilePath: ./ruflow-backend/api-gateway/Dockerfile
+    dockerContext: ./ruflow-backend/api-gateway
+    healthCheckPath: /health
+    envVars:
+      - key: ACCOUNT_SERVICE_URL
+        sync: false
+      - key: TRANSFER_SERVICE_URL
+        sync: false
+      - key: CARD_SERVICE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGIN_PATTERNS
+        value: http://localhost:5173,http://127.0.0.1:5173,https://*.vercel.app

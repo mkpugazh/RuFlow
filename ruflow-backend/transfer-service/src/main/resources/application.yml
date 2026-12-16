@@ -1,13 +1,16 @@
 server:
-  port: 8082
+  port: ${PORT:8082}
 
 spring:
   application:
     name: transfer-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/ruflow_transfer
-    username: postgres
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ruflow_transfer}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
     password: ${DB_PASSWORD}
+    hikari:
+      connection-timeout: 30000
+      initialization-fail-fast: false
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,4 +18,4 @@ spring:
 
 ruflow:
   services:
-    account-url: http://localhost:8081
+    account-url: ${ACCOUNT_SERVICE_URL:http://localhost:8081}

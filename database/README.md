@@ -8,7 +8,7 @@ This directory contains plain-SQL exports (schema and data) for the three Postgr
 | `ruflow_transfer` | `transfer-service` (port `8082`) | `ruflow_transfer.sql` |
 | `ruflow_card` | `card-service` (port `8083`) | `ruflow_card.sql` |
 
-## Restore on Windows (PowerShell)
+## Restore Locally on Windows (PowerShell)
 
 Run the helper script from this directory or the repository root:
 
@@ -23,7 +23,23 @@ Optional parameters:
 
 You can set `$env:PGPASSWORD` beforehand or enter the password when prompted.
 
-## Manual Restore (`psql`)
+## Restore to Neon (Free Cloud PostgreSQL)
+
+Create one Neon project and run the commands below using your Neon connection URI (replacing `<db>` with `neondb` to create the databases, then with each database name to restore):
+
+```powershell
+# 1. Create the 3 databases in Neon
+psql "postgresql://<user>:<password>@<neon-host>/neondb?sslmode=require" -c "CREATE DATABASE ruflow_account;"
+psql "postgresql://<user>:<password>@<neon-host>/neondb?sslmode=require" -c "CREATE DATABASE ruflow_transfer;"
+psql "postgresql://<user>:<password>@<neon-host>/neondb?sslmode=require" -c "CREATE DATABASE ruflow_card;"
+
+# 2. Restore schema + data into each Neon database
+psql "postgresql://<user>:<password>@<neon-host>/ruflow_account?sslmode=require" -f database/ruflow_account.sql
+psql "postgresql://<user>:<password>@<neon-host>/ruflow_transfer?sslmode=require" -f database/ruflow_transfer.sql
+psql "postgresql://<user>:<password>@<neon-host>/ruflow_card?sslmode=require" -f database/ruflow_card.sql
+```
+
+## Manual Local Restore (`psql`)
 
 ```bash
 psql -h localhost -U postgres -c "CREATE DATABASE ruflow_account;"
